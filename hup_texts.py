@@ -5,7 +5,7 @@ Zahlen stehen hier nur, wenn sie Einstellungen sind (Regler, Raster); Messzahlen
 ASSUMPTIONS_MARKDOWN = """\
 **Annahmen**
 
-- Zwei Seiten, Verlader V und Spediteur S, investieren je einmal in die Beziehung. Die Investition ist beziehungsspezifisch: außerhalb der Beziehung ist sie nichts wert (Ausnahme: das Gegenmittel Eigentum, dort steht ein einstellbarer Außenwert). Die Kosten betragen κ · x² / 2 je Seite.
+- Zwei Seiten, Verlader V und Spediteur S, investieren je einmal in die Beziehung. Die Investition ist beziehungsspezifisch: außerhalb der Beziehung ist sie nichts wert (Ausnahme: das Gegenmittel Eigentum, dort steht eine einstellbare Außenoption). Die Kosten betragen κ · x² / 2 je Seite.
 - Die Höhe der Investition lässt sich nicht vertraglich festlegen. Nur das Gegenmittel „Vorab-Vertrag“ sagt vor der Investition einen Anteil des Überschusses zu.
 - Nach der Investition wird der Überschuss nach Nash verhandelt: V bekommt den Anteil θ des verhandelten Rests, S den Anteil 1 − θ, ohne Verzögerung und bei vollständiger Information.
 - Gleichgewicht heißt: kein Spieler gewinnt durch eine einseitige Abweichung seiner Investition (reines Gleichgewicht). Gibt es mehrere, zeigt die App das mit den höchsten Investitionen und nennt ihre Zahl.
