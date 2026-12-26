@@ -13,7 +13,7 @@ ASSUMPTIONS_MARKDOWN = """\
 
 **Grenzen**
 
-- Das Ergebnis ist ein Modellbefund, kein Gesetz. Hold-up hängt am Verhandlungsverfahren und am Gleichgewichtsbegriff (Ellingsen und Robles, Abstract gelesen). Hier wird nach Nash über den Bruttoüberschuss verhandelt; die Unterinvestition entsteht damit durch die Annahme.
+- Das Ergebnis ist ein Modellbefund, kein Gesetz. Hold-up hängt am Verhandlungsverfahren und am Gleichgewichtsbegriff (Ellingsen und Robles zeigen das für eine einseitige Investition). Hier wird nach Nash über den Bruttoüberschuss verhandelt; die Unterinvestition entsteht damit durch die Annahme.
 - Eigentum wirkt nur als Außenoption der eigenen Investition. Rückwirkungen auf die Anreize des Partners sind nicht modelliert.
 - Nicht modelliert: Vertragsrecht und Durchsetzung, Wettbewerb um den Partner, unvollständige Information, Kreditbeschränkungen, mehr als zwei Seiten.
 - Die Investition ist auf 0 bis 6 begrenzt; die Tests prüfen, dass kein Gleichgewicht und kein effizienter Punkt in den Reglergrenzen an diese Grenze stößt.
@@ -26,10 +26,10 @@ ASSUMPTIONS_MARKDOWN = """\
 - Grim-Trigger ist eine von vielen Strafstrategien; die Schwelle gilt nur dafür, und nur für das effiziente Ziel.
 - Mit mehreren Gleichgewichten hängt der Wirkungsgrad an der Auswahl; die App wählt das mit den höchsten Investitionen und nennt das schlechteste.
 - Gibt es auf dem Raster kein reines Gleichgewicht (Beispiel: γ = 0,9, a = 2, λ_V = 0,5, φ = 0,5, wo die beste Antwort von S springt), meldet die App „Kein Gleichgewicht in reinen Strategien auf dem Raster gefunden“ und zeigt keinen Wirkungsgrad; gemischte Gleichgewichte sind nicht untersucht. Die Angabe zur Genauigkeit gilt nur dort, wo ein Gleichgewicht gefunden wird.
-- Die Literaturangaben sind nach Autoren, Jahr, Zeitschrift und Seiten geprüft; Volltexte wurden nicht gelesen, nur Abstracts und Zusammenfassungen.
+- Von der Literatur sind Ellingsen und Robles (Diskussionspapier), Che und Sákovics und Rubinstein gelesen; die übrigen Einträge nennen nur den Ursprung und wurden nicht gelesen.
 """
 
-LITERATUR_HEAD = "**Literatur** (Autoren, Jahr, Zeitschrift und Seiten über Bibliographien bestätigt; Volltexte nicht gelesen, nur Abstracts und Zusammenfassungen)"
+LITERATUR_HEAD = "**Literatur** (gelesen: Ellingsen und Robles als Diskussionspapier, Che und Sákovics, Rubinstein; die übrigen Einträge nennen nur den Ursprung und wurden nicht gelesen)"
 LITERATUR = [
     "- Klein, B., Crawford, R. G., Alchian, A. A. (1978): Vertical Integration, Appropriable Rents, and the Competitive Contracting Process. Journal of Law and Economics 21(2), 297–326.",
     "- Williamson, O. E. (1979): Transaction-Cost Economics: The Governance of Contractual Relations. Journal of Law and Economics 22(2), 233–261.",
@@ -37,7 +37,8 @@ LITERATUR = [
     "- Grossman, S. J., Hart, O. D. (1986): The Costs and Benefits of Ownership: A Theory of Vertical and Lateral Integration. Journal of Political Economy 94(4), 691–719.",  # lint-ok: ascii-umlaut
     "- Tirole, J. (1986): Procurement and Renegotiation. Journal of Political Economy 94(2), 235–259.",
     "- Hart, O., Moore, J. (1990): Property Rights and the Nature of the Firm. Journal of Political Economy 98(6), 1119–1158.",
-    "- Ellingsen, T., Robles, J. (2000): Does Evolution Solve the Hold-up Problem? SSE/EFI Working Paper Series in Economics and Finance Nr. 358 (die Zeitschriftenfassung von 2002 ist nicht geprüft). Abstract gelesen: Das übliche Unterinvestitionsergebnis hängt am Verhandlungsspiel und am Gleichgewichtsbegriff.",
+    "- Ellingsen, T., Robles, J. (2002): Does Evolution Solve the Hold-up Problem? Games and Economic Behavior 39(1), 28–53; gelesen als Diskussionspapier (University of Colorado, Working Paper 00-01, 2000): Bei einer einseitigen Investition ist beim Forderungsspiel nach Nash jede Investitionshöhe teilspielperfekt, evolutionär stabil sind nur effiziente Ergebnisse; beim Ultimatumspiel mit Angebot durch den Partner ist nur die kleinste Investition teilspielperfekt, evolutionär stabil ist jede.",
+    "- Che, Y.-K., Sákovics, J.: hold-up problem. Übersichtsartikel, Fassung auf der Autorenseite (Columbia University).",
     "- Nash, J. F. (1950): The Bargaining Problem. Econometrica 18(2), 155–162.",
-    "- Rubinstein, A. (1982): Perfect Equilibrium in a Bargaining Model. Econometrica 50(1), ab Seite 97 (Seitenende nach Quelle 109 oder 110, nicht geklärt).",
+    "- Rubinstein, A. (1982): Perfect Equilibrium in a Bargaining Model. Econometrica 50(1), 97–109.",
 ]

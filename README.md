@@ -6,20 +6,20 @@ Stück der Linie **Gemeinsam gewinnen**. Der Vorgänger in der Linie ist `kuchen
 
 ## Kernfrage
 
-*Wenn beide Seiten vor der Verhandlung in die Beziehung investieren und der Überschuss danach geteilt wird, wie viel von dem möglichen Gewinn entsteht wirklich, und was hilft?* Von Hand, mit Überschuss x_V + x_S, Kosten x² / 2 je Seite und hälftiger Teilung nach der Investition: das gemeinsame Optimum ist x = 1 je Seite (Netto 1), im Gleichgewicht investiert jede Seite nur x = ½ (Netto 0,75). Der **Wirkungsgrad** (Netto im Gleichgewicht durch Netto im Optimum) ist **75 %**. Das ist ein **Modellbefund unter Voraussetzungen, kein Allgemeingesetz**: Hold-up hängt am Verhandlungsverfahren und am Gleichgewichtsbegriff (Ellingsen und Robles, Abstract gelesen). Hier wird nach Nash über den Bruttoüberschuss verhandelt, damit entsteht die Unterinvestition durch die Annahme.
+*Wenn beide Seiten vor der Verhandlung in die Beziehung investieren und der Überschuss danach geteilt wird, wie viel von dem möglichen Gewinn entsteht wirklich, und was hilft?* Von Hand, mit Überschuss x_V + x_S, Kosten x² / 2 je Seite und hälftiger Teilung nach der Investition: das gemeinsame Optimum ist x = 1 je Seite (Netto 1), im Gleichgewicht investiert jede Seite nur x = ½ (Netto 0,75). Der **Wirkungsgrad** (Netto im Gleichgewicht durch Netto im Optimum) ist **75 %**. Das ist ein **Modellbefund unter Voraussetzungen, kein Allgemeingesetz**: Hold-up hängt am Verhandlungsverfahren und am Gleichgewichtsbegriff (Ellingsen und Robles zeigen das für eine einseitige Investition). Hier wird nach Nash über den Bruttoüberschuss verhandelt, damit entsteht die Unterinvestition durch die Annahme.
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
 Der Einzelauftrag (`gemeinsam-gewinnen-planung/STUECK-G4-hold-up.md`, nicht in diesem Repo) nannte Hooks aus Handrechnung und Suchtreffern; alle Zahlen dieser README sind **neu mit dem Code der Demo gemessen**. Was sich nicht so bestätigte:
 
 - **Die Formel 1 − (1 − θ)² gilt für einen anderen Fall als angenommen.** Sie gilt, wenn **jede Seite den Anteil θ der Rendite ihrer eigenen Investition behält** (etwa symmetrisches Eigentum). Bei Nash-Verhandlung, in der V den Anteil θ des Überschusses bekommt und S den Anteil 1 − θ, ist der Wirkungsgrad 1 − (θ² + (1 − θ)²)/2 (additiv, a = κ = 1). Beide Formeln geben bei θ = ½ dieselben 75 %. Die App zeigt die zweite gegen das Gitter, die erste steht in den Tests (symmetrisches Eigentum).
-- **„Komplementarität verschärft Hold-up“ bestätigte sich nur bei ungleicher Teilung und gleich produktiven Seiten (a = 1).** Bei hälftiger Teilung ist der Wirkungsgrad 75 % für γ ∈ {0; 0,25; 0,5; 0,75; 1} (auch mit doppelter Produktivität von V). Bei θ = 0,8 und a = 1 sinkt er von 66,0 % (γ = 0) auf 60,0 % (γ = 1). Bei ungleicher Produktivität kann Komplementarität den Wirkungsgrad auch heben: bei a = 2 und θ = 0,2 steigt er mit γ von 48,0 % auf 60,0 %. Was bei γ = 1 dazukommt, ist ein zweites Gleichgewicht: niemand investiert.
+- **„Komplementarität verschärft Hold-up“ bestätigte sich nicht allgemein.** Bei hälftiger Teilung ist der Wirkungsgrad 75 % für γ ∈ {0; 0,25; 0,5; 0,75; 1} (auch mit doppelter Produktivität von V). Bei θ = 0,8 sinkt er mit γ von 0 auf 1: bei a = 1 von 66,0 % auf 60,0 %, bei a = 2 von 84,0 % auf 60,0 %. Er kann auch steigen: bei a = 2 und θ = 0,2 von 48,0 % auf 60,0 %. Was bei γ = 1 dazukommt, ist ein zweites Gleichgewicht: niemand investiert.
 - **Mehrere Gleichgewichte treten in den gemessenen Rastern nur bei γ = 1 auf.** In 0 von 108 Welten mit γ < 1 (Raster in `tests/test_claims.py`) gibt es mehr als eines, bei γ = 1 in 33 von 36. In den 3 übrigen (a = 2, Eigentum V 0,5, Vertragsanteil 0,5) bleibt **nur** das Gleichgewicht ohne Investition: die beste Antwort von S springt, ein innerer Fixpunkt gibt es nicht (Deutung, an einer der drei Welten gegen ein Gitter geprüft; gemischte Gleichgewichte sind nicht untersucht).
 - **Eigentum und Vorab-Vertrag wirken in der additiven Welt über denselben Mechanismus**: sie heben den Grenzanteil des Investierenden. Der Unterschied ist der Preis: Der Vertrag verliert Flexibilität (ψ), Eigentum im Modell nicht. Bei zu hohem ψ schadet der Vertrag (φ = 1, ψ = 50 %: Wirkungsgrad 25 %).
-- **Wiederholung** ist als Spiel mit zwei Handlungen je Periode gebaut (effizient investieren oder nicht, Strafphase: Gleichgewicht des Einmalspiels). Sie hält die **effiziente Investition**, nicht „faire Teilung“. Bei starkem Ungleichgewicht gibt es **keine** Schwelle: S steht bei effizienter Investition schlechter als im Einmalspiel, und Ausgleichszahlungen sind nicht Teil des Modells. Das gilt bei θ = 0,8 und bei einseitigem Eigentum für V mit λ_V = 0,6; die Grenzen liegen bei θ > 0,59 bzw. λ_V > 0,29 (a = κ = 1, γ = 0), darunter gibt es Schwellen.
+- **Wiederholung** ist als Spiel mit zwei Handlungen je Periode gebaut (effizient investieren oder nicht, Strafphase: Gleichgewicht des Einmalspiels). Sie hält die **effiziente Investition**, nicht „faire Teilung“. Bei starkem Ungleichgewicht gibt es **keine** Schwelle: eine Seite steht bei effizienter Investition schlechter als im Einmalspiel, und Ausgleichszahlungen sind nicht Teil des Modells. Das gilt bei θ = 0,8 und bei einseitigem Eigentum für V mit λ_V = 0,6 (in beiden Fällen ist es S). Schwellen gibt es nur für θ zwischen rund 0,41 und 0,59 bzw. für λ_V bis rund 0,29 (a = κ = 1, γ = 0).
 - **Rubinstein ist gebaut** (kleiner Baustein, Experiment 5): im Modell wirkt ein Verfahren nur über den Anteil, den es V zuweist.
 - **Nicht gebaut:** PDF-Export (kein Auftrag), Zufall (die Demo ist deterministisch, daher keine Kopie von `abt_rng.py`).
-- **Literatur:** der Auftrag nannte „Tirole 1986“ ohne Titel. Geprüft ist „Procurement and Renegotiation“ (Journal of Political Economy 94(2), 235–259), nicht „Hierarchies and Bureaucracies“ (nicht geprüft). Ergänzt: Grout (1984), Ellingsen und Robles (2000), Nash (1950), Rubinstein (1982).
+- **Literatur:** der Auftrag nannte „Tirole 1986“ ohne Titel; gemeint ist hier „Procurement and Renegotiation“ (Journal of Political Economy 94(2), 235–259). Ergänzt: Grout (1984), Ellingsen und Robles (2002), Nash (1950), Rubinstein (1982), Che und Sákovics.
 
 ## Modell
 
@@ -58,7 +58,7 @@ Alle Werte sind Messungen des Codes dieser Demo. Die Gleichgewichte werden numer
 | Vertrag ohne und mit hohem Verlust | ψ = 0, φ = 1: 100 %; ψ = 50 %, φ = 1: 25,0 % (schlechter als ohne Vertrag) | `test_claim_contract_without_loss_is_efficient_and_with_half_loss_it_hurts` |
 | Wiederholung, Schwelle | δ* = 0,50 (R = 0,5, T = 0,625, P = 0,375 je Seite); δ = 0,3: 75,0 %, δ = 0,8: 100 % | `test_claim_grim_trigger_threshold_half_in_the_standard_world`, `test_claim_repeated_efficiency_depends_on_delta_against_the_threshold` |
 | Wiederholung und Komplementarität | δ* = 0,500 / 0,480 / 0,463 / 0,447 / 0,433 für γ = 0 bis 1 bei θ = ½ (Band ± 0,0002) | `test_claim_threshold_falls_with_complementarity_at_an_equal_split` |
-| Wiederholung ohne Schwelle | θ = 0,8 und Eigentum nur für V (λ_V = 0,6; ohne Schwelle erst ab θ > 0,59 bzw. λ_V > 0,29, a = κ = 1, γ = 0): S steht bei effizienter Investition schlechter als im Einmalspiel | `test_claim_no_threshold_when_a_side_is_worse_off_cooperating` |
+| Wiederholung ohne Schwelle | θ = 0,8 und Eigentum nur für V (λ_V = 0,6; keine Schwelle bei θ unter rund 0,41 oder über rund 0,59 und bei λ_V über rund 0,29, a = κ = 1, γ = 0): S steht bei effizienter Investition schlechter als im Einmalspiel | `test_claim_no_threshold_when_a_side_is_worse_off_cooperating` |
 | Wiederholung im Raster | bei δ = 0,8 hält die effiziente Investition in 3 von 9 Zellen (θ = ½, alle γ), bei δ = 0,3 in 0 | `test_claim_remedy_counts_with_a_high_delta`, `test_claim_remedy_table_for_the_standard_world` |
 | Verfahren | Wirkungsgrad 75,0 % (Nash hälftig), 72,2 / 74,9 / 75,0 % (abwechselnde Angebote, V beginnt, δ = 0,5 / 0,9 / 0,99), 50,0 % (Ultimatum von V oder S); Anteil von V bei δ = 0,9: 0,1/0,19 | `test_claim_procedures` |
 | Kostenfaktor | ändert den Wirkungsgrad nicht: größte Abweichung unter 1e-5 über 32 Welten, je bei κ = 0,5 und 2 gegen κ = 1 | `test_claim_cost_factor_leaves_efficiency_unchanged_on_a_raster_of_worlds` |
@@ -72,7 +72,7 @@ Messung dieser README, nicht im Test: Der erste Lauf der App am Standard rechnet
 - **Modellbefund, kein Gesetz.** Die Unterinvestition entsteht, weil nach der Investition über den Bruttoüberschuss nach Nash verhandelt wird. Experiment 5 zeigt, dass ein anderes Verfahren nur über den Anteil von V wirkt: bei Ultimatum von V oder S sind es 50,0 %, bei abwechselnden Angeboten mit δ = 0,99 rund 75,0 %. Was ein Verfahren mit Außenoptionen, mit Verzögerung oder mit Lernen ergibt, ist nicht gerechnet.
 - **Nur reine Gleichgewichte.** Gemischte Gleichgewichte und die Auswahl unter mehreren (hier: höchste Investitionen) sind nicht untersucht; in 3 von 36 Welten bei γ = 1 gibt es nur das Gleichgewicht ohne Investition.
 - **Eigentum** wirkt nur als Außenoption der eigenen Investition, ohne Rückwirkung auf den Partner. **Grim-Trigger** ist eine von vielen Strafstrategien, ohne Ausgleichszahlungen, und die Schwelle gilt nur für das effiziente Ziel.
-- Die Zählungen gelten für die genannten Raster und die übrigen Regler wie genannt. Die Literatur ist nach Autoren, Jahr, Zeitschrift und Seiten geprüft; Volltexte wurden nicht gelesen.
+- Die Zählungen gelten für die genannten Raster und die übrigen Regler wie genannt. Welche Arbeiten gelesen sind, steht unten bei „Bekannte Probleme“.
 - Nicht modelliert: Vertragsrecht und Durchsetzung, Wettbewerb um den Partner, unvollständige Information, Kreditbeschränkungen, mehr als zwei Seiten.
 
 Dieselben Annahmen, Grenzen und bekannten Probleme stehen in der App im Expander „⚠️ Annahmen, Grenzen und bekannte Probleme“ (ein Test vergleicht den Wortlaut):
@@ -87,7 +87,7 @@ Dieselben Annahmen, Grenzen und bekannten Probleme stehen in der App im Expander
 
 **Grenzen**
 
-- Das Ergebnis ist ein Modellbefund, kein Gesetz. Hold-up hängt am Verhandlungsverfahren und am Gleichgewichtsbegriff (Ellingsen und Robles, Abstract gelesen). Hier wird nach Nash über den Bruttoüberschuss verhandelt; die Unterinvestition entsteht damit durch die Annahme.
+- Das Ergebnis ist ein Modellbefund, kein Gesetz. Hold-up hängt am Verhandlungsverfahren und am Gleichgewichtsbegriff (Ellingsen und Robles zeigen das für eine einseitige Investition). Hier wird nach Nash über den Bruttoüberschuss verhandelt; die Unterinvestition entsteht damit durch die Annahme.
 - Eigentum wirkt nur als Außenoption der eigenen Investition. Rückwirkungen auf die Anreize des Partners sind nicht modelliert.
 - Nicht modelliert: Vertragsrecht und Durchsetzung, Wettbewerb um den Partner, unvollständige Information, Kreditbeschränkungen, mehr als zwei Seiten.
 - Die Investition ist auf 0 bis 6 begrenzt; die Tests prüfen, dass kein Gleichgewicht und kein effizienter Punkt in den Reglergrenzen an diese Grenze stößt.
@@ -100,7 +100,7 @@ Dieselben Annahmen, Grenzen und bekannten Probleme stehen in der App im Expander
 - Grim-Trigger ist eine von vielen Strafstrategien; die Schwelle gilt nur dafür, und nur für das effiziente Ziel.
 - Mit mehreren Gleichgewichten hängt der Wirkungsgrad an der Auswahl; die App wählt das mit den höchsten Investitionen und nennt das schlechteste.
 - Gibt es auf dem Raster kein reines Gleichgewicht (Beispiel: γ = 0,9, a = 2, λ_V = 0,5, φ = 0,5, wo die beste Antwort von S springt), meldet die App „Kein Gleichgewicht in reinen Strategien auf dem Raster gefunden“ und zeigt keinen Wirkungsgrad; gemischte Gleichgewichte sind nicht untersucht. Die Angabe zur Genauigkeit gilt nur dort, wo ein Gleichgewicht gefunden wird.
-- Die Literaturangaben sind nach Autoren, Jahr, Zeitschrift und Seiten geprüft; Volltexte wurden nicht gelesen, nur Abstracts und Zusammenfassungen.
+- Von der Literatur sind Ellingsen und Robles (Diskussionspapier), Che und Sákovics und Rubinstein gelesen; die übrigen Einträge nennen nur den Ursprung und wurden nicht gelesen.
 
 ## Verifikation
 
@@ -112,7 +112,7 @@ Dieselben Annahmen, Grenzen und bekannten Probleme stehen in der App im Expander
 
 ## Tests
 
-245 Tests, lokal in rund 123 Sekunden mit `pytest tests -q` (gemessen 2 min 3 s, ohne `-n`; Windows, Python 3.14; die CI läuft mit 3.12 <!-- lint-ok: dezimalpunkt -->): Einheiten gegen Handrechnung, Orakel, Claims (Zahl und Test in der Tabelle oben), Randfälle, Verdikte, Presets, Cache-Schlüssel, Layout, AppTest, Texte und Permalink, Footer, Laufzeit-Importe. Die langsamsten sind die AppTest-Läufe über alle Regler (rund 43 Sekunden), der Zählung im breiten Raster (rund 9 Sekunden) und der erste App-Lauf.
+247 Tests, lokal in rund 225 Sekunden mit `pytest tests -q` (gemessen 3 min 45 s, ohne `-n`; Windows, Python 3.14; die CI läuft mit 3.12 <!-- lint-ok: dezimalpunkt -->): Einheiten gegen Handrechnung, Orakel, Claims (Zahl und Test in der Tabelle oben), Randfälle, Verdikte, Presets, Cache-Schlüssel, Layout, AppTest, Texte und Permalink, Footer, Laufzeit-Importe. Die langsamsten sind die AppTest-Läufe über alle Regler (rund 43 Sekunden), der Zählung im breiten Raster (rund 9 Sekunden) und der erste App-Lauf.
 
 ## Dateistruktur
 
@@ -136,7 +136,7 @@ Dieselben Annahmen, Grenzen und bekannten Probleme stehen in der App im Expander
 
 ## Bewusst nicht umgesetzt
 
-Vertragsrecht und Durchsetzung, Wettbewerb um den Partner (Bolton und Whinston, Che und Hausch: nicht geprüft), unvollständige Information, Kreditbeschränkungen, gemischte Gleichgewichte, andere Strafstrategien als Grim-Trigger, Ausgleichszahlungen in der Wiederholung, PDF-Export.
+Vertragsrecht und Durchsetzung, Wettbewerb um den Partner, unvollständige Information, Kreditbeschränkungen, gemischte Gleichgewichte, andere Strafstrategien als Grim-Trigger, Ausgleichszahlungen in der Wiederholung, PDF-Export.
 
 ## Lokal ausführen
 

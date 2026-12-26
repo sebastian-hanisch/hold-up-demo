@@ -75,6 +75,11 @@ def test_claim_complementarity_lowers_efficiency_at_an_unequal_split():
     assert all(x > y for x, y in zip(values, values[1:]))
 
 
+def test_claim_complementarity_with_doubled_productivity_can_lower_or_raise_efficiency():
+    for theta, first in ((0.8, 0.84), (0.2, 0.48)):                                    # a = 2, kappa = 1
+        assert [eff(Params(theta=theta, gamma=g, a=2.0)) for g in (0.0, 1.0)] == pytest.approx([first, 0.6], abs=6e-4)
+
+
 def test_claim_complementarity_one_adds_the_no_investment_equilibrium():
     rows = ev.multiplicity_grid(ev.Settings())
     assert [len(r["counts"]) for r in rows] == [5] * 5
@@ -198,6 +203,16 @@ def test_claim_no_threshold_when_a_side_is_worse_off_cooperating():
         rep = A.analyse_repeated(p, A.analyse_investment(p))
         assert math.isinf(rep.thresholds[1]) and math.isinf(rep.threshold), p
         assert rep.reward[1] < rep.punishment[1]
+
+
+def test_claim_thresholds_exist_only_in_a_middle_range():
+    def threshold(**kw):                                                                # a = kappa = 1, gamma = 0
+        p = Params(**kw)
+        return A.analyse_repeated(p, A.analyse_investment(p)).threshold
+
+    assert all(math.isinf(threshold(theta=t)) for t in (0.0, 0.2, 0.41, 0.59, 1.0))
+    assert all(threshold(theta=t) < 1 for t in (0.42, 0.5, 0.58))
+    assert threshold(lam_v=0.29) < 1 and math.isinf(threshold(lam_v=0.3))
 
 
 def test_claim_repeated_efficiency_depends_on_delta_against_the_threshold():
